@@ -123,6 +123,7 @@ fn run(port_selection: PortSelection, filename: &str) -> io::Result<()> {
 }
 
 fn main() -> io::Result<()> {
-  run(PortSelection::Auto, "Gcode-test.gcode")
-  //run(PortSelection::Manual("/dev/tty.usbserial-110".to_string()))
+  //run(PortSelection::Auto, "Gcode-test.gcode")
+  run(PortSelection::Auto, "max-z.gcode")
+  // PortSelection::Manual("/dev/tty.usbserial-110".to_string())
 }
