@@ -124,6 +124,7 @@ fn run(port_selection: PortSelection, filename: &str) -> io::Result<()> {
 
 fn main() -> io::Result<()> {
   //run(PortSelection::Auto, "Gcode-test.gcode")
-  run(PortSelection::Auto, "max-z.gcode")
+  //run(PortSelection::Auto, "../uunatek_plot_generator/plot.gcode")
+  run(PortSelection::Auto, "./paper_outline.gcode")
   // PortSelection::Manual("/dev/tty.usbserial-110".to_string())
 }
