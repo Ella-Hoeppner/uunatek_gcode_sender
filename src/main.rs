@@ -62,7 +62,10 @@ fn find_serial_ports() -> Vec<String> {
   ports
     .into_iter()
     .filter(|p| {
-      p.port_name.contains("usbserial") || p.port_name.contains("wchusbserial")
+      p.port_name.contains("usbserial")
+        || p.port_name.contains("wchusbserial")
+        || p.port_name.contains("ttyUSB")
+        || p.port_name.contains("ttyACM")
     })
     .map(|p| p.port_name)
     .collect()
@@ -123,8 +126,6 @@ fn run(port_selection: PortSelection, filename: &str) -> io::Result<()> {
 }
 
 fn main() -> io::Result<()> {
-  //run(PortSelection::Auto, "Gcode-test.gcode")
-  //run(PortSelection::Auto, "../uunatek_plot_generator/plot.gcode")
-  run(PortSelection::Auto, "./paper_outline.gcode")
-  // PortSelection::Manual("/dev/tty.usbserial-110".to_string())
+  // run(PortSelection::Auto, "./final_plots/flow_3.gcode")
+  run(PortSelection::Auto, "./plotter_tests/stuttery.gcode")
 }
